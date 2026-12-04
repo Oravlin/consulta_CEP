@@ -31,19 +31,23 @@ class CEP{
 
   factory CEP.fromJson(Map<String, dynamic> json){
     return CEP(
-      cep: json["cep"] ?? "",
-      logradouro: json["logradouro"] ?? "",
-      complemento: json["complemento"] ?? "",
-      unidade: json["unidade"] ?? "",
-      bairro: json["bairro"] ?? "",
-      localidade: json["localidade"] ?? "",
-      uf: json["uf"] ?? "",
-      estado: json["estado"] ?? "",
-      regiao: json["regiao"] ?? "",
-      ibge: json["ibge"] ?? "",
-      gia: json["gia"] ?? "",
-      ddd: json["ddd"] ?? "",
-      siafi: json["siafi"] ?? ""
+      cep: json["cep"],
+      logradouro: json["logradouro"] ?? "Não informado/não possui",
+      complemento: json["complemento"] != "" ? json["complemento"] : "Não informado/não possui",
+      unidade: json["unidade"] != "" ? json["unidade"] : "Não informado/não possui",
+      bairro: json["bairro"] ?? "Não informado/não possui",
+      localidade: json["localidade"] ?? "Não informado/não possui",
+      uf: json["uf"],
+      estado: json["estado"],
+      regiao: json["regiao"],
+      ibge: json["ibge"] ?? "Não informado/não possui",
+      gia: json["gia"] ?? "Não informado/não possui",
+      ddd: json["ddd"],
+      siafi: json["siafi"] ?? "Não informado/não possui"
     );
+  }
+
+  void mostrarDados(){
+    print("$cep \n$uf");
   }
 }

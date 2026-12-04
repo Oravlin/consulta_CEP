@@ -1,6 +1,7 @@
+import 'package:consulta_cep/pages/home_page.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+void main() async {
   runApp(const MainApp());
 }
 
@@ -10,7 +11,9 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+      debugShowCheckedModeBanner: false,
+      title: 'Busca de CEP',
+      home: HomePage()
     );
   }
 }
